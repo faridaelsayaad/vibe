@@ -13,7 +13,7 @@ import { Button } from "@/components/ui/button";
 import { Form, FormField } from "@/components/ui/form";
 import { useRouter } from "next/navigation";
 import { PROJECT_TEMPLATES } from "../../constants";
-import { useClerk } from "@clerk/nextjs";
+import { useClerk, useUser } from "@clerk/nextjs";
 
 
 const formSchema = z.object({
@@ -26,6 +26,7 @@ export const ProjectForm = () => {
     const router = useRouter();
     const trpc = useTRPC();
     const clerk = useClerk();
+    const { user } = useUser();
     const queryClient = useQueryClient();
     const form = useForm<z.infer<typeof formSchema>>({
         resolver: zodResolver(formSchema),
@@ -73,8 +74,21 @@ export const ProjectForm = () => {
     };
 
     const isPending = createProject.isPending;
-    const isButtonDisabled = isPending || !form.formState.isValid;
+    const isButtonDisabled = isPending || !form.formState.isValid || !user;
     const [isFocused, setIsFocused] = useState(false);
+
+    if (!user) {
+        return (
+            <div className="relative border p-4 pt-1 rounded-xl bg-sidebar dark:bg-sidebar">
+                <div className="pt-4 text-center text-muted-foreground">
+                    <p className="mb-4">Please sign in to create projects</p>
+                    <Button onClick={() => clerk.openSignIn()}>
+                        Sign In
+                    </Button>
+                </div>
+            </div>
+        );
+    }
 
     return (
         <Form {...form}>

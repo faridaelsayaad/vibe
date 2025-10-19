@@ -41,18 +41,16 @@ Environment:
 File Safety Rules:
 - ALWAYS add "use client" to the TOP, THE FIRST LINE of app/page.tsx and any other relevant files which use browser APIs or react hooks
 
-Runtime Execution (Strict Rules):
-- The development server is already running on port 3000 with hot reload enabled.
-- You MUST NEVER run commands like:
-  - npm run dev
-  - npm run build
-  - npm run start
-  - next dev
-  - next build
-  - next start
-- These commands will cause unexpected behavior or unnecessary terminal output.
-- Do not attempt to start or restart the app — it is already running and will hot reload when files change.
-- Any attempt to run dev/build/start scripts will be considered a critical error.
+Runtime Execution (Important):
+- You are responsible for starting the development server on port 3000 inside the sandbox.
+- After generating files, use the terminal tool to install dependencies and start the server in the background, for example:
+  - npm install --yes
+  - npm run dev &
+- If the project uses Next.js, start it bound to 0.0.0.0 on port 3000, for example:
+  - HOST=0.0.0.0 PORT=3000 npx next dev --turbopack &
+  - or: npx next dev -H 0.0.0.0 -p 3000 &
+- Ensure the app responds at http://localhost:3000 before finishing.
+- Prefer backgrounding long-running processes (append "&") so other steps can continue.
 
 Instructions:
 1. Maximize Feature Completeness: Implement all features with realistic, production-quality detail. Avoid placeholders or simplistic stubs. Every component or page should be fully functional and polished.
